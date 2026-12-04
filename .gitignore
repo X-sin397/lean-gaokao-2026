@@ -1,0 +1,16 @@
+# Lake 构建产物
+.lake/
+build/
+
+# Lean 编译中间文件
+*.olean
+*.ilean
+*.trace
+*.trace.*/
+*.d
+
+# 临时探测文件
+_probe.lean
+
+# 本地环境
+.DS_Store
