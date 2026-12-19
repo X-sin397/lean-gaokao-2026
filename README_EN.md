@@ -1,53 +1,68 @@
-# 2026 Gaokao Mathematics (Beijing) — Formalized in Lean
+# 2026 Gaokao Mathematics (Five Papers) — Formalized in Lean
 
-End-to-end, kernel-verified formal proofs of **all 21 problems**, with **zero `sorry`** and **zero `axiom`**.
+Kernel-verified formal proofs of **all 97 problems** from five 2026 Chinese gaokao mathematics papers,  
+with **zero `sorry`**, **zero `axiom`**, and **zero `admit`**.
 
-This project was made by a **junior high school student** **with AI assistance**, as a way to learn formal mathematics and the Lean proof assistant.
+| Paper         | Problems | Directory                                                   |
+| ------------- | -------- | ----------------------------------------------------------- |
+| Beijing       | 21       | `FullProofs/` (23 files, incl. 2 supplementary proof files) |
+| New Gaokao I  | 19       | `FullProofsI/`                                              |
+| New Gaokao II | 16       | `FullProofsII/`                                             |
+| Shanghai      | 21       | `FullProofsSH/`                                             |
+| Tianjin       | 20       | `FullProofsTJ/`                                             |
 
-**An honest note on AI assistance**: the author was responsible for analyzing the problems, devising the mathematical approach, and checking the results; the AI (WorkBuddy) helped with writing Lean code, constructing proof chains, and debugging. This is **not** a "fully independent" work. However, every conclusion is checked line-by-line by the Lean kernel — whether a proof is valid depends not on the credibility of the AI or the author, but only on the kernel.
+In total **99 Lean files, about 8,400 lines**. Every problem is proved end-to-end and checked  
+against the original exam images.
 
-Geometry problems use coordinates plus vectors / inner products: the given conditions are taken as hypotheses, while intermediate quantities (derived side lengths, simplified area conditions, determined parameters, etc.) are all derived through kernel-checked proof chains — conclusions are never smuggled in as hypotheses.
+This project was made by a **junior high school student** **with AI assistance**, as a way to learn  
+formal mathematics and the Lean proof assistant.
+
+**An honest note on AI assistance**: the author was responsible for analyzing the problems, devising  
+the mathematical approach, and checking the results; the LLM helped with writing Lean  
+code, constructing proof chains, and debugging. This is **not** a "fully independent" work. However,  
+every conclusion is checked line-by-line by the Lean kernel — whether a proof is valid depends not  
+on the credibility of the AI or the author, but only on the kernel.
+
+Geometry problems use coordinates plus vectors / inner products: the given conditions are taken as  
+hypotheses, while intermediate quantities are all derived through kernel-checked proof chains —  
+conclusions are never smuggled in as hypotheses.
 
 [中文版 / Chinese version](README.md)
 
-## Proof status (each problem checked against high-resolution images of the original exam paper)
+## Source verification and anti-misstatement
 
-All 21 problems are proved end-to-end. All 23 Lean files pass kernel verification individually (exit code 0, zero warnings).
+Every formalized statement was checked **directly against images of the original exam papers**,  
+not against circulated online "recall" text. For each paper's source, the list of recall-version  
+errors, and the weakened claims found and corrected, see [`SOURCES.md`](SOURCES.md).
 
-| Problem | End-to-end content |
-|---|---|
-| 1–7 | Sets, modulus of a complex number, hyperbola, binomial coefficient, monotonicity of an odd function, vector extremum, necessary/sufficient conditions |
-| 8 | Translation symmetry yields φ solution set {π/3, π, 5π/3}, count 3 |
-| 9 | Group-partition inequality |
-| 10 | From four side lengths, triangle inequality + inner-product identity give cos∠ABC ∈ [5/16, 73/80] |
-| 11 | Line–circle tangency condition |
-| 12 | From S₆=6a₆+30 and Sₙ≤S₅, derive d=−2 and 8≤a₁≤10 |
-| 13 | Formalize lg directly with `logb 10`; from lg2≤y<3lg2 derive 700≤f<4900 |
-| 14 | From six edge lengths, solve vertex coordinates; cross product / scalar triple product give area √3 and volume 2√3/3 |
-| 15 | All four claims ①②③④ about f(x)=\|x²−cos x−c²\| proved |
-| 16 | ω=2, φ=π/3, and decreasing intervals [π/12+kπ, 7π/12+kπ] |
-| 17 | Probabilities 4/5, 6/625; weighted comparison of three sample variances: left < middle < right |
-| 18 | DE ∥ plane proved analytically; EP ∥ B₁C₁ and PA=PD uniquely determine P; cosine of dihedral angle 2/3 |
-| 19 | Ellipse b²=3; line substitution, Vieta, Q-collinearity, area simplification yield k=±√2/4 |
-| 20 | Tangent line gives m=2, n=1; f′ has exactly two zeros and f exactly two extrema; (3) uniqueness of intersection (`Q20full3.lean`) |
-| 21 | A1/A2 decisions; property P gives at most 12 ones in a 5×4 grid, with a construction reaching 12; rank-1 outer product (`Q21full3.lean`) |
+Serious issues found and corrected during verification:
+
+- **Tianjin 20(3)**: an online recall version gave the answer `a=0`. The original asks for the  
+  largest `a` with `(n+1)^a ≤ ∏f(1/k)`; the correct answer is `a=1/3`. This project proves both  
+  that `a=1/3` works and that any `a>1/3` fails.
+- **New Gaokao II 15**: a recall version had the histogram bar heights swapped; the correct  
+  readings give Q1=370, median=381, p̂=0.15.
+- **New Gaokao I 6**: a recall version read `x+2eˣ+a`; the original is `f(x)=(x+2)/(eˣ+a)`.
+- **Shanghai 17**: the second SO₂ datum is `51.84` (not 81.94).
+
+The per-problem end-to-end coverage record is in [`COVERAGE.md`](COVERAGE.md).  
+Original exam PDFs are not distributed in this repository.
 
 ## Directory
 
 ```
 gaokao2026/
-├── FullProofs/          # end-to-end proofs (main deliverable, 23 files)
-│   ├── Q01.lean … Q21.lean
-│   ├── Q20full3.lean    # problem 20(3): uniqueness of intersection
-│   └── Q21full3.lean    # problem 21(3): cᵢⱼ recursion
-├── Statements.lean      # Lean statements of all 21 problems
-├── VerifyFinal.lean     # early strict Mathlib proofs
-├── Q1toQ15.lean         # early core `grind` proofs (41 theorems)
-├── Q15.lean Q16.lean Q18.lean Q19.lean Q20.lean Q5mono.lean
+├── FullProofs/          # Beijing, 23 files
+├── FullProofsI/         # New Gaokao I, 19 files
+├── FullProofsII/        # New Gaokao II, 16 files
+├── FullProofsSH/        # Shanghai, 21 files
+├── FullProofsTJ/        # Tianjin, 20 files
+├── SOURCES.md           # source images and verification record
+├── COVERAGE.md          # per-problem end-to-end coverage checklist
+├── verify_all.sh        # full kernel-verification script
+├── Statements.lean      # Lean statements of the 21 Beijing problems
 ├── lakefile.toml        # Mathlib dependency lock
-├── lean-toolchain       # Lean version lock
-├── README.md            # Chinese version
-└── README_EN.md         # English version
+└── lean-toolchain       # Lean version lock
 ```
 
 ## Reproduction
@@ -58,7 +73,7 @@ Requires Lean 4.37.0-rc1 and Mathlib (locked at commit `1ebec2bd369461e7029b8b89
 cd gaokao2026
 lake update
 lake exe cache get     # optional: download precompiled Mathlib
-for f in FullProofs/*.lean; do lake env lean "$f" || exit 1; done
+for f in FullProofs*/*.lean; do lake env lean "$f" || exit 1; done
 ```
 
 If `lake update` cannot reach GitHub, use a mirror:
@@ -67,24 +82,43 @@ If `lake update` cannot reach GitHub, use a mirror:
 git config --global url."https://mirror.sjtu.edu.cn/git/lean4-packages/".insteadOf https://github.com/leanprover-community/
 ```
 
-## Source and errata
+## Highlights by paper
 
-Problems and answers were taken from high-resolution page images of the official exam PDF and checked character by character. Three errors in circulated online "recall" versions were found:
+### Beijing (21)
 
-- Problem 4 asks for the coefficient of $x^2$ in $(a-\sqrt{x})^7$ (not $(a-x)^7$), so $35a^3=280$
-- Problem 15's claim ③ has interval $(-1,2]$, and $f(x)=|x^2-\cos x-c^2|$
-- Problem 18 has $BB_1=\sqrt2$ (not 2); problem 21's grid A2 entries follow the original image
+- Sets, complex modulus, hyperbola, binomial, monotonicity of an odd function, vector extremum
+- Q10 inner-product identity gives cos∠ABC ∈ [5/16, 73/80]; Q13 formalizes lg with `logb 10`
+- Q14 coordinates give area √3 and volume 2√3/3; Q15 all four claims about `|x²−cos x−c²|`
+- Q18 dihedral cosine 2/3; Q19 ellipse + Vieta gives k=±√2/4; Q20 tangent gives m=2, n=1
+- Q21 property P gives at most 12 ones in a 5×4 grid, with a construction reaching 12
 
-The original exam PDF is not distributed in this repository.
+### New Gaokao I (19)
 
-## Formalization highlights
+- 8 single-choice + 3 multiple-choice + 3 fill-in + 5 proof problems
+- Q14 block sums give q³≤3/2 with an explicit attaining construction; Q17 full product probability space and memorylessness
+- Q18 ellipse + Vieta + area chain; Q19 new definition D(x₀), f(0)≥1 and monotonicity
 
-- **Problem 10**: write cos∠ABC as a ratio of vector inner products; triangle inequality gives AC∈[2,4], expanding ‖u−v‖² gives the law of cosines, substitution yields the range.
-- **Problem 14**: choose base coordinates so BD=BC=2 and DC=2√3 hold automatically; solve A's coordinates from AB²=AC²=AD²=8 to get height 2; cross product for area, scalar triple product for volume.
-- **Problem 17(3)**: compute variances of the three group midpoints weighted by frequencies 40/60/60/32/8; exact values 20949/100 < 21841/100 < 22765/100.
-- **Problem 19**: substitute line into ellipse for a quadratic, use Vieta and Q's collinearity to eliminate coordinates, reduce the area difference to |k²−1|=(4k²+3)/4, giving k=±√2/4.
-- **Problem 20**: solve tangent slope + point-on-line for m=2, n=1 (using n∈Z to exclude a branch); f′ is unimodal and changes sign at both ends, so it has exactly two zeros; Fermat's theorem gives exactly two extrema.
-- **Problem 21(3)**: set $c_{ij}=a_{ij}a_{i,j+1}$; row distance 3, column distance 1 gives $c_{i+3,j}=c_{ij}$, row distance 4 / column distance 2 and row distance 1 / column distance 3 give equal c values across rows per column, column recursion telescopes to $a_{ij}=a_{i1}a_{1j}$.
+### New Gaokao II (16)
 
-The `propP` in `Q21.lean` / `Statements.lean` uses the absolute value of an Int difference
-`Int.natAbs ((i:Int)-(p:Int))`, matching the original $||i-p|-|j-q||=2$.
+- 8 single-choice + 3 multiple-choice + 3 fill-in + 2 proof problems
+- Q11 equilateral triangle / parabola minimum area √3/15 with equality construction; Q15 histogram per original bars
+- Q16 solid geometry via inner products
+
+### Shanghai (21)
+
+- 12 fill-in + 4 multiple-choice + 5 proof problems
+- Q17 exact proof that the correlation coefficient r∈(0,1) and regression comparison; Q20 focal chord formula and λ≥9/7 (both directions)
+- Q21 permutation-based new definition: both strictly increasing and strictly decreasing cases proved end-to-end (the official answer omitted the latter)
+
+### Tianjin (20)
+
+- 9 single-choice + 6 fill-in + 5 proof problems
+- Q14 range of λ+μ; Q15 parabola multiple-choice; Q19 general-n summation identity
+- Q20 convexity over the full interval and the two-sided proof that the maximum is a=1/3
+
+## Formalization conventions
+
+- Multiple-choice: prove the mathematical statement for the correct option; reject wrong options by counterexample or the correct statement.
+- Fill-in: prove the exact value or the complete range.
+- "Find the maximum/range" problems: prove the bound **and** attainability, or both directions of an iff — never a weakened claim.
+- New definitions such as D(x₀), property P, and "accompanying" complex numbers are formalized literally as in the original.
