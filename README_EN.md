@@ -1,17 +1,17 @@
 # 2026 Gaokao Mathematics (Five Papers) — Formalized in Lean
 
-Kernel-verified formal proofs of **all 97 problems** from five 2026 Chinese gaokao mathematics papers,  
+Kernel-verified formal proofs of **all 100 problems** from five 2026 Chinese gaokao mathematics papers,
 with **zero `sorry`**, **zero `axiom`**, and **zero `admit`**.
 
 | Paper         | Problems | Directory                                                   |
 | ------------- | -------- | ----------------------------------------------------------- |
 | Beijing       | 21       | `FullProofs/` (23 files, incl. 2 supplementary proof files) |
 | New Gaokao I  | 19       | `FullProofsI/`                                              |
-| New Gaokao II | 16       | `FullProofsII/`                                             |
+| New Gaokao II | 19       | `FullProofsII/`                                             |
 | Shanghai      | 21       | `FullProofsSH/`                                             |
 | Tianjin       | 20       | `FullProofsTJ/`                                             |
 
-In total **99 Lean files, about 8,400 lines**. Every problem is proved end-to-end and checked  
+In total **102 Lean files, 9,311 lines**. Every problem is proved end-to-end and checked
 against the original exam images.
 
 This project was made by a **junior high school student** **with AI assistance**, as a way to learn  
@@ -54,7 +54,7 @@ Original exam PDFs are not distributed in this repository.
 gaokao2026/
 ├── FullProofs/          # Beijing, 23 files
 ├── FullProofsI/         # New Gaokao I, 19 files
-├── FullProofsII/        # New Gaokao II, 16 files
+├── FullProofsII/        # New Gaokao II, 19 files
 ├── FullProofsSH/        # Shanghai, 21 files
 ├── FullProofsTJ/        # Tianjin, 20 files
 ├── SOURCES.md           # source images and verification record
@@ -98,11 +98,14 @@ git config --global url."https://mirror.sjtu.edu.cn/git/lean4-packages/".instead
 - Q14 block sums give q³≤3/2 with an explicit attaining construction; Q17 full product probability space and memorylessness
 - Q18 ellipse + Vieta + area chain; Q19 new definition D(x₀), f(0)≥1 and monotonicity
 
-### New Gaokao II (16)
+### New Gaokao II (19)
 
-- 8 single-choice + 3 multiple-choice + 3 fill-in + 2 proof problems
+- 8 single-choice + 3 multiple-choice + 3 fill-in + 5 proof problems
 - Q11 equilateral triangle / parabola minimum area √3/15 with equality construction; Q15 histogram per original bars
 - Q16 solid geometry via inner products
+- Q17 trigonometric identities prove an obtuse triangle; perimeter 3+√2 when the area is √7/4
+- Q18 ellipse latus rectum, two-way locus equation, center classification, and translated conic classification
+- Q19 tangent parameters a=-3,b=1; m≥ln4 (both directions); minimum k=-2 (sufficiency and necessity)
 
 ### Shanghai (21)
 
